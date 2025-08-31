@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>習慣強制執行アプリ - 要件定義書 v1.0</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(102,126,234,0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+            position: relative;
+        }
+        
+        .subtitle {
+            color: #7f8c8d;
+            font-size: 1.2rem;
+            font-weight: 500;
+        }
+        
+        .version-badge {
+            display: inline-block;
+            background: #e74c3c;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-top: 10px;
+            font-weight: 600;
+        }
+        
+        nav {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 20px;
+            z-index: 100;
+        }
+        
+        nav ul {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        nav a {
+            display: block;
+            padding: 10px 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+        
+        nav a:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102,126,234,0.4);
+        }
+        
+        .content {
+            display: grid;
+            gap: 30px;
+        }
+        
+        section {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+        
+        h2 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: #2c3e50;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        h2::before {
+            content: '';
+            display: inline-block;
+            width: 8px;
+            height: 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 4px;
+        }
+        
+        h3 {
+            font-size: 1.5rem;
+            margin: 30px 0 15px;
+            color: #34495e;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        h3::before {
+            content: '▸';
+            color: #667eea;
+            font-weight: bold;
+        }
+        
+        h4 {
+            font-size: 1.2rem;
+            margin: 20px 0 10px;
+            color: #7f8c8d;
+        }
+        
+        p {
+            margin-bottom: 15px;
+            color: #555;
+            line-height: 1.8;
+        }
+        
+        ul, ol {
+            margin-left: 30px;
+            margin-bottom: 20px;
+        }
+        
+        li {
+            margin-bottom: 10px;
+            color: #555;
+        }
+        
+        .highlight {
+            background: linear-gradient(135deg, #ffeaa7 0%, #fdcb6e 100%);
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #2d3436;
+        }
+        
+        .warning {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            font-weight: 600;
+        }
+        
+        .info {
+            background: linear-gradient(135deg, #74b9ff 0%, #0984e3 100%);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        
+        .success {
+            background: linear-gradient(135deg, #55efc4 0%, #00b894 100%);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        
+        code {
+            background: #f1f2f6;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            color: #e74c3c;
+        }
+        
+        pre {
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 20px;
+            border-radius: 10px;
+            overflow-x: auto;
+            margin: 20px 0;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+        
+        pre code {
+            background: none;
+            color: #ecf0f1;
+            padding: 0;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            overflow: hidden;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        
+        th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+        
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #ecf0f1;
+            background: white;
+        }
+        
+        tr:hover td {
+            background: #f8f9fa;
+        }
+        
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .feature-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 20px;
+            border-radius: 15px;
+            transition: all 0.3s ease;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .feature-card h4 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        
+        .timeline {
+            position: relative;
+            padding-left: 30px;
+            margin: 20px 0;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .timeline-item {
+            position: relative;
+            margin-bottom: 20px;
+            padding-left: 20px;
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -34px;
+            top: 5px;
+            width: 12px;
+            height: 12px;
+            background: #667eea;
+            border-radius: 50%;
+            border: 3px solid white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+        
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 20px 0;
+        }
+        
+        .tech-badge {
+            background: white;
+            border: 2px solid #667eea;
+            color: #667eea;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .tech-badge:hover {
+            background: #667eea;
+            color: white;
+            transform: scale(1.05);
+        }
+        
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: white;
+            margin-top: 50px;
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            nav ul {
+                flex-direction: column;
+            }
+            
+            nav a {
+                width: 100%;
+                text-align: center;
+            }
+            
+            section {
+                padding: 20px;
+            }
+        }
+        
+        .principle-card {
+            background: linear-gradient(135deg, #fff 0%, #f8f9fa 100%);
+            border-left: 5px solid #667eea;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+        
+        .principle-card h4 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+        }
+        
+        .phase-indicator {
+            display: inline-block;
+            background: #2ecc71;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-left: 10px;
+        }
+        
+        .risk-level {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-left: 10px;
+        }
+        
+        .risk-high {
+            background: #e74c3c;
+            color: white;
+        }
+        
+        .risk-medium {
+            background: #f39c12;
+            color: white;
+        }
+        
+        .risk-low {
+            background: #27ae60;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>習慣強制執行アプリ</h1>
+            <p class="subtitle">人間の逃げ癖を技術で捕獲する次世代習慣形成システム</p>
+            <span class="version-badge">要件定義書 v1.0</span>
+        </header>
+        
+        <nav>
+            <ul>
+                <li><a href="#concept">コンセプト</a></li>
+                <li><a href="#principles">設計原則</a></li>
+                <li><a href="#features">機能要件</a></li>
+                <li><a href="#technical">技術要件</a></li>
+                <li><a href="#ux">UX設計</a></li>
+                <li><a href="#implementation">実装計画</a></li>
+                <li><a href="#metrics">成功指標</a></li>
+                <li><a href="#risks">リスク管理</a></li>
+            </ul>
+        </nav>
+        
+        <div class="content">
+            <section id="concept">
+                <h2>プロダクトコンセプト</h2>
+                
+                <div class="warning">
+                    本アプリは「人はサボる」という前提に立ち、行動経済学と心理学的メカニズムを活用して習慣形成を強制的にサポートします。
+                </div>
+                
+                <h3>ミッション</h3>
+                <p>
+                    <span class="highlight">「未来の自分への借金」を技術的に阻止する</span>。
+                    ユーザーの意志力に依存せず、システム的な介入により習慣の実行を担保します。
+                </p>
+                
+                <h3>ターゲットユーザー</h3>
+                <ul>
+                    <li>習慣形成に何度も失敗している20-40代</li>
+                    <li>自己管理に課題を感じているが、変わりたいと思っている人</li>
+                    <li>「強制力のあるシステム」を求めている人</li>
+                    <li>スマートフォンを常に携帯している人</li>
+                </ul>
+                
+                <h3>提供価値</h3>
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <h4>🎯 確実な習慣実行</h4>
+                        <p>AIボイス通知と段階的エスカレーションで逃げ道を塞ぐ</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>⏱️ リアルタイムプレッシャー</h4>
+                        <p>Live Activityとウィジェットで常に締切を可視化</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>🤖 自動最適化</h4>
+                        <p>失敗パターンを学習し、個人に最適化された介入を実行</p>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="principles">
+                <h2>設計原則</h2>
+                
+                <div class="principle-card">
+                    <h4>1. 現実主義的アプローチ</h4>
+                    <p>「人は必ずサボる」を前提とし、性善説に頼らない設計。行動経済学の知見（現在バイアス、損失回避）を積極活用。</p>
+                </div>
+                
+                <div class="principle-card">
+                    <h4>2. 段階的圧力設計</h4>
+                    <p>初回は優しく、徐々に強制力を上げる。「うざいが法に触れない」範囲で最大効率の通知を実現。</p>
+                </div>
+                
+                <div class="principle-card">
+                    <h4>3. 逃げ道の計算された提供</h4>
+                    <p>完全放棄を防ぐため「短縮版」への切り替えを提案。小さな成功体験を積み重ねる設計。</p>
+                </div>
+                
+                <div class="principle-card">
+                    <h4>4. 技術的制約の創造的回避</h4>
+                    <p>iOS通知の30秒制限などの制約を、複数の技術を組み合わせて突破。</p>
+                </div>
+                
+                <div class="principle-card">
+                    <h4>5. データドリブン最適化</h4>
+                    <p>ユーザーの行動データを分析し、個人に最適化された介入タイミングと方法を自動調整。</p>
+                </div>
+            </section>
+            
+            <section id="features">
+                <h2>機能要件</h2>
+                
+                <h3>コア機能</h3>
+                
+                <h4>1. AIボイス通知システム</h4>
+                <table>
+                    <tr>
+                        <th>機能</th>
+                        <th>詳細</th>
+                        <th>優先度</th>
+                    </tr>
+                    <tr>
+                        <td>音声パック</td>
+                        <td>3種類の性格（優しい/普通/厳しい）× 4段階の長さ（5/10/15/30秒）</td>
+                        <td>必須</td>
+                    </tr>
+                    <tr>
+                        <td>段階的エスカレーション</td>
+                        <td>スヌーズ回数に応じて音声が長く、トーンが厳しくなる</td>
+                        <td>必須</td>
+                    </tr>
+                    <tr>
+                        <td>時間帯配慮</td>
+                        <td>23時-7時は自動的にサイレントモード</td>
+                        <td>必須</td>
+                    </tr>
+                    <tr>
+                        <td>カスタムメッセージ</td>
+                        <td>アプリ起動後のTTSで個別メッセージを再生</td>
+                        <td>推奨</td>
+                    </tr>
+                </table>
+                
+                <h4>2. Live Activity（動的アイランド）</h4>
+                <ul>
+                    <li><strong>リアルタイムカウントダウン</strong>：秒単位で残り時間を表示</li>
+                    <li><strong>進捗インジケーター</strong>：実行中のタスクの進捗を可視化</li>
+                    <li><strong>クイックアクション</strong>：スヌーズ、開始、短縮版への切り替え</li>
+                    <li><strong>視覚的プレッシャー</strong>：締切が近づくと色が変化（緑→黄→赤）</li>
+                </ul>
+                
+                <h4>3. ウィジェット機能</h4>
+                <div class="info">
+                    ホーム画面とロック画面に配置可能な3サイズのウィジェットを提供
+                </div>
+                <ul>
+                    <li>Small：次の習慣までの残り時間</li>
+                    <li>Medium：本日の習慣リストと進捗</li>
+                    <li>Large：週間達成率グラフ</li>
+                </ul>
+                
+                <h4>4. 習慣管理機能</h4>
+                <table>
+                    <tr>
+                        <th>機能</th>
+                        <th>説明</th>
+                    </tr>
+                    <tr>
+                        <td>習慣登録</td>
+                        <td>タイトル、実行時間、頻度、所要時間を設定</td>
+                    </tr>
+                    <tr>
+                        <td>チェックリスト</td>
+                        <td>習慣を細かなステップに分解して管理</td>
+                    </tr>
+                    <tr>
+                        <td>短縮版設定</td>
+                        <td>最小実行バージョンを事前に定義</td>
+                    </tr>
+                    <tr>
+                        <td>依存関係</td>
+                        <td>習慣間の順序関係を設定可能</td>
+                    </tr>
+                </table>
+                
+                <h4>5. 自動最適化システム</h4>
+                <div class="success">
+                    機械学習により個人の行動パターンを分析し、最適な介入方法を自動調整
+                </div>
+                
+                <ul>
+                    <li><strong>時間帯最適化</strong>：完了率が高い時間帯を自動検出し提案</li>
+                    <li><strong>難易度調整</strong>：失敗が続く場合、自動的にステップを細分化</li>
+                    <li><strong>通知頻度調整</strong>：反応率に基づいて通知間隔を最適化</li>
+                    <li><strong>音声パック切り替え</strong>：効果的な音声タイプを自動選択</li>
+                </ul>
+                
+                <h3>追加機能（フェーズ2）</h3>
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <h4>ソーシャル機能</h4>
+                        <p>友人との習慣共有、相互監視システム</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>ゲーミフィケーション</h4>
+                        <p>ストリーク、バッジ、レベルシステム</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>Apple Watch連携</h4>
+                        <p>手首への触覚フィードバック</p>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="technical">
+                <h2>技術要件</h2>
+                
+                <h3>プラットフォーム要件</h3>
+                <table>
+                    <tr>
+                        <th>項目</th>
+                        <th>要件</th>
+                    </tr>
+                    <tr>
+                        <td>対応OS</td>
+                        <td>iOS 16.0以上</td>
+                    </tr>
+                    <tr>
+                        <td>対応デバイス</td>
+                        <td>iPhone 12以降（Live Activity対応）</td>
+                    </tr>
+                    <tr>
+                        <td>必須権限</td>
+                        <td>通知、バックグラウンド更新、音声再生</td>
+                    </tr>
+                    <tr>
+                        <td>推奨権限</td>
+                        <td>ヘルスケア連携、位置情報（コンテキスト認識）</td>
+                    </tr>
+                </table>
+                
+                <h3>技術スタック</h3>
+                <div class="tech-stack">
+                    <span class="tech-badge">Swift 5.9</span>
+                    <span class="tech-badge">SwiftUI</span>
+                    <span class="tech-badge">WidgetKit</span>
+                    <span class="tech-badge">ActivityKit</span>
+                    <span class="tech-badge">Core Data</span>
+                    <span class="tech-badge">CloudKit</span>
+                    <span class="tech-badge">AVFoundation</span>
+                    <span class="tech-badge">UserNotifications</span>
+                    <span class="tech-badge">Core ML</span>
+                </div>
+                
+                <h3>アーキテクチャ</h3>
+                <pre><code>┌─────────────────────────────────────────┐
+│             Presentation Layer           │
+│  ┌──────────┐ ┌──────────┐ ┌──────────┐│
+│  │ SwiftUI  │ │ Widget   │ │  Live    ││
+│  │  Views   │ │   Kit    │ │ Activity ││
+│  └──────────┘ └──────────┘ └──────────┘│
+└─────────────────────────────────────────┘
+                     ↓
+┌─────────────────────────────────────────┐
+│             Business Logic               │
+│  ┌──────────┐ ┌──────────┐ ┌──────────┐│
+│  │  Habit   │ │Notification│ │   ML    ││
+│  │ Manager  │ │ Scheduler │ │Optimizer││
+│  └──────────┘ └──────────┘ └──────────┘│
+└─────────────────────────────────────────┘
+                     ↓
+┌─────────────────────────────────────────┐
+│              Data Layer                  │
+│  ┌──────────┐ ┌──────────┐ ┌──────────┐│
+│  │Core Data │ │ CloudKit │ │UserDefaults│
+│  └──────────┘ └──────────┘ └──────────┘│
+└─────────────────────────────────────────┘</code></pre>
+                
+                <h3>音声システム実装</h3>
+                <pre><code>// 音声パックのインストール
+func installSoundPack(from url: URL) throws {
+    let soundsDir = FileManager.default.urls(for: .libraryDirectory, 
+                                            in: .userDomainMask)[0]
+        .appendingPathComponent("Sounds", isDirectory: true)
+    
+    try FileManager.default.createDirectory(at: soundsDir, 
+                                           withIntermediateDirectories: true)
+    
+    let destURL = soundsDir.appendingPathComponent(url.lastPathComponent)
+    try FileManager.default.copyItem(at: url, to: destURL)
+}
+
+// 段階的通知の実装
+func scheduleEscalatingNotification(habit: Habit, stage: Int) {
+    let content = UNMutableNotificationContent()
+    content.title = "習慣リマインダー"
+    content.body = getEscalatingMessage(for: stage)
+    content.categoryIdentifier = "HABIT_REMINDER"
+    content.userInfo = ["habitId": habit.id, "stage": stage]
+    
+    // 段階に応じた音声ファイルを選択
+    let soundFile = getSoundFile(for: stage, personality: habit.voicePersonality)
+    content.sound = UNNotificationSound(named: UNNotificationSoundName(soundFile))
+    
+    // トリガー設定と登録
+    let trigger = UNTimeIntervalNotificationTrigger(timeInterval: getInterval(for: stage), 
+                                                    repeats: false)
+    let request = UNNotificationRequest(identifier: UUID().uuidString, 
+                                       content: content, 
+                                       trigger: trigger)
+    
+    UNUserNotificationCenter.current().add(request)
+}</code></pre>
+            </section>
+            
+            <section id="ux">
+                <h2>UX設計</h2>
+                
+                <h3>心理的メカニズムの活用</h3>
+                
+                <div class="principle-card">
+                    <h4>認知的不協和の利用</h4>
+                    <p>一度スヌーズすると「次は対応しないと」という心理的負債を増大させる設計。
+                    通知を無視するたびに、罪悪感と焦燥感が累積していく。</p>
+                </div>
+                
+                <div class="principle-card">
+                    <h4>社会的証明の原理</h4>
+                    <p>ウィジェットによる可視化で「見られている感」を演出。
+                    他人の目を意識させることで、習慣実行への動機づけを強化。</p>
+                </div>
+                
+                <div class="principle-card">
+                    <h4>損失回避バイアス</h4>
+                    <p>ストリークを失うことへの恐怖を利用。
+                    連続記録が途切れることを「損失」として認識させる。</p>
+                </div>
+                
+                <h3>ユーザージャーニー</h3>
+                
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <strong>初回起動</strong>
+                        <p>音声パック選択 → 最初の習慣登録 → 通知許可</p>
+                    </div>
+                    <div class="timeline-item">
+                        <strong>習慣時刻到来</strong>
+                        <p>優しい通知 → スヌーズ → 段階的エスカレーション</p>
+                    </div>
+                    <div class="timeline-item">
+                        <strong>習慣実行中</strong>
+                        <p>Live Activity表示 → チェックリスト消化 → 完了記録</p>
+                    </div>
+                    <div class="timeline-item">
+                        <strong>失敗時</strong>
+                        <p>短縮版提案 → 最小実行 → 部分的成功として記録</p>
+                    </div>
+                    <div class="timeline-item">
+                        <strong>最適化</strong>
+                        <p>データ分析 → 時間帯・難易度の自動調整 → 改善提案</p>
+                    </div>
+                </div>
+                
+                <h3>通知エスカレーション戦略</h3>
+                
+                <table>
+                    <tr>
+                        <th>段階</th>
+                        <th>トーン</th>
+                        <th>メッセージ例</th>
+                        <th>音声長</th>
+                    </tr>
+                    <tr>
+                        <td>1</td>
+                        <td>優しい</td>
+                        <td>「習慣の時間です。今日も頑張りましょう」</td>
+                        <td>5秒</td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td>普通</td>
+                        <td>「10分経過しました。今始めれば間に合います」</td>
+                        <td>10秒</td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td>厳しめ</td>
+                        <td>「もう20分です。言い訳を考える前に動いてください」</td>
+                        <td>15秒</td>
+                    </tr>
+                    <tr>
+                        <td>4</td>
+                        <td>最終警告</td>
+                        <td>「これが最後の通知です。短縮版でも構いません。今すぐ始めてください」</td>
+                        <td>30秒</td>
+                    </tr>
+                </table>
+            </section>
+            
+            <section id="implementation">
+                <h2>実装計画</h2>
+                
+                <h3>開発フェーズ</h3>
+                
+                <h4>Phase 1: MVP（4週間）<span class="phase-indicator">最優先</span></h4>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <strong>Week 1-2: 基盤構築</strong>
+                        <ul>
+                            <li>プロジェクトセットアップ</li>
+                            <li>Core Dataモデル設計</li>
+                            <li>基本的な習慣CRUD機能</li>
+                            <li>通知システムの基礎実装</li>
+                        </ul>
+                    </div>
+                    <div class="timeline-item">
+                        <strong>Week 3: 音声システム</strong>
+                        <ul>
+                            <li>音声パック（3種類×4段階）の生成</li>
+                            <li>CAFファイルへの変換とバンドル</li>
+                            <li>段階的エスカレーション実装</li>
+                            <li>スヌーズ機能の実装</li>
+                        </ul>
+                    </div>
+                    <div class="timeline-item">
+                        <strong>Week 4: Live Activity & Widget</strong>
+                        <ul>
+                            <li>Live Activity基本実装</li>
+                            <li>カウントダウン表示</li>
+                            <li>Smallサイズウィジェット</li>
+                            <li>基本的なUI/UX調整</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <h4>Phase 2: 拡張機能（3週間）</h4>
+                <ul>
+                    <li>Medium/Largeウィジェット実装</li>
+                    <li>チェックリスト機能</li>
+                    <li>短縮版自動提案</li>
+                    <li>基本的な統計表示</li>
+                    <li>CloudKitバックアップ</li>
+                </ul>
+                
+                <h4>Phase 3: 最適化（3週間）</h4>
+                <ul>
+                    <li>Core ML統合</li>
+                    <li>行動パターン分析</li>
+                    <li>自動最適化アルゴリズム</li>
+                    <li>A/Bテスト基盤</li>
+                    <li>パフォーマンス最適化</li>
+                </ul>
+                
+                <h3>音声パック仕様</h3>
+                
+                <table>
+                    <tr>
+                        <th>性格タイプ</th>
+                        <th>特徴</th>
+                        <th>想定シーン</th>
+                    </tr>
+                    <tr>
+                        <td>優しい（Gentle）</td>
+                        <td>励まし中心、ポジティブ</td>
+                        <td>朝活、瞑想、読書</td>
+                    </tr>
+                    <tr>
+                        <td>普通（Neutral）</td>
+                        <td>事実ベース、淡々と</td>
+                        <td>仕事、勉強</td>
+                    </tr>
+                    <tr>
+                        <td>厳しい（Strict）</td>
+                        <td>命令的、プレッシャー重視</td>
+                        <td>運動、ダイエット</td>
+                    </tr>
+                </table>
+                
+                <div class="info">
+                    各音声パックは、日本語・英語の2言語対応とし、初回は日本語のみで実装
+                </div>
+            </section>
+            
+            <section id="metrics">
+                <h2>成功指標（KPI）</h2>
+                
+                <h3>主要指標</h3>
+                
+                <table>
+                    <tr>
+                        <th>指標</th>
+                        <th>目標値</th>
+                        <th>測定方法</th>
+                        <th>重要度</th>
+                    </tr>
+                    <tr>
+                        <td>習慣完了率</td>
+                        <td>70%以上</td>
+                        <td>完了タスク数 / 設定タスク数</td>
+                        <td>🔴 最重要</td>
+                    </tr>
+                    <tr>
+                        <td>30日継続率</td>
+                        <td>40%以上</td>
+                        <td>30日連続使用ユーザー / 全ユーザー</td>
+                        <td>🔴 最重要</td>
+                    </tr>
+                    <tr>
+                        <td>平均スヌーズ回数</td>
+                        <td>2回以下</td>
+                        <td>総スヌーズ数 / 通知数</td>
+                        <td>🟡 重要</td>
+                    </tr>
+                    <tr>
+                        <td>短縮版採用率</td>
+                        <td>30%</td>
+                        <td>短縮版実行数 / 失敗リスク時</td>
+                        <td>🟡 重要</td>
+                    </tr>
+                    <tr>
+                        <td>通知開封率</td>
+                        <td>80%以上</td>
+                        <td>開封数 / 送信数</td>
+                        <td>🟢 標準</td>
+                    </tr>
+                </table>
+                
+                <h3>ユーザー行動分析</h3>
+                
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <h4>📊 完了時間分析</h4>
+                        <p>習慣ごとの最適実行時間帯を特定</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>🔄 失敗パターン検出</h4>
+                        <p>失敗しやすい条件を機械学習で特定</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>🎯 介入効果測定</h4>
+                        <p>通知タイプ別の反応率を分析</p>
+                    </div>
+                </div>
+                
+                <h3>A/Bテスト項目</h3>
+                <ul>
+                    <li>音声の性格タイプによる完了率の差</li>
+                    <li>エスカレーション間隔（5分 vs 10分）</li>
+                    <li>メッセージの文言（命令形 vs 提案形）</li>
+                    <li>Live Activityのビジュアル（数字 vs グラフ）</li>
+                    <li>デフォルト音声パックの選択</li>
+                </ul>
+            </section>
+            
+            <section id="risks">
+                <h2>リスク管理</h2>
+                
+                <h3>技術的リスク</h3>
+                
+                <table>
+                    <tr>
+                        <th>リスク</th>
+                        <th>影響度</th>
+                        <th>対策</th>
+                    </tr>
+                    <tr>
+                        <td>iOS通知制限への対応</td>
+                        <td><span class="risk-level risk-high">高</span></td>
+                        <td>事前生成音声ファイル + Live Activity併用</td>
+                    </tr>
+                    <tr>
+                        <td>バッテリー消費</td>
+                        <td><span class="risk-level risk-medium">中</span></td>
+                        <td>更新頻度の最適化、省電力モード対応</td>
+                    </tr>
+                    <tr>
+                        <td>音声ファイルサイズ</td>
+                        <td><span class="risk-level risk-low">低</span></td>
+                        <td>CAF圧縮、段階的ダウンロード</td>
+                    </tr>
+                </table>
+                
+                <h3>ビジネスリスク</h3>
+                
+                <div class="warning">
+                    ユーザーからの「うざい」という苦情に対しては、それが設計意図であることを明確に伝える必要があります。
+                    ただし、アンインストールを防ぐため、カスタマイズ性は確保します。
+                </div>
+                
+                <ul>
+                    <li><strong>評価低下リスク</strong>：レビューでの対応策を事前準備</li>
+                    <li><strong>競合出現</strong>：独自のAI最適化で差別化</li>
+                    <li><strong>プライバシー懸念</strong>：ローカル処理を基本とし、明確なプライバシーポリシー</li>
+                </ul>
+                
+                <h3>法的・倫理的配慮</h3>
+                
+                <div class="info">
+                    <strong>重要：</strong>「うざいが法に触れない」範囲での実装を徹底
+                </div>
+                
+                <ul>
+                    <li>通知頻度は1時間に最大12回まで（5分間隔）</li>
+                    <li>深夜時間帯（23時-7時）は自動的にサイレント</li>
+                    <li>医療・健康への影響を示唆する表現は避ける</li>
+                    <li>ユーザーが簡単に通知を無効化できる設計</li>
+                    <li>未成年者への配慮（保護者同意機能）</li>
+                </ul>
+            </section>
+            
+            <section id="future">
+                <h2>将来展望</h2>
+                
+                <h3>Version 2.0構想</h3>
+                
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <h4>🤝 ソーシャル監視</h4>
+                        <p>友人同士での相互監視、習慣バディシステム</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>⌚ Apple Watch連携</h4>
+                        <p>触覚フィードバックによる物理的介入</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>🏆 企業向けプラン</h4>
+                        <p>チーム単位での習慣形成支援</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>🧠 高度なAI分析</h4>
+                        <p>GPT連携による個別カウンセリング</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>💰 報酬システム</h4>
+                        <p>習慣達成による実際の報酬提供</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>🌐 マルチプラットフォーム</h4>
+                        <p>Android、Web版の展開</p>
+                    </div>
+                </div>
+                
+                <h3>収益化戦略</h3>
+                
+                <table>
+                    <tr>
+                        <th>モデル</th>
+                        <th>内容</th>
+                        <th>想定価格</th>
+                    </tr>
+                    <tr>
+                        <td>フリーミアム</td>
+                        <td>基本機能無料、高度な分析・カスタマイズは有料</td>
+                        <td>月額 ¥480</td>
+                    </tr>
+                    <tr>
+                        <td>音声パック販売</td>
+                        <td>著名人ボイス、特殊な性格タイプ</td>
+                        <td>¥240/パック</td>
+                    </tr>
+                    <tr>
+                        <td>企業向けライセンス</td>
+                        <td>管理機能、レポート機能付き</td>
+                        <td>¥1,500/人/月</td>
+                    </tr>
+                </table>
+            </section>
+            
+            <section id="conclusion">
+                <h2>まとめ</h2>
+                
+                <div class="success">
+                    <h3>プロジェクトの核心価値</h3>
+                    <p>
+                        本アプリは「人間の弱さ」を前提とし、テクノロジーによって習慣形成を<strong>強制的にサポート</strong>します。
+                        従来の「やる気」に依存したアプローチではなく、<strong>システム的な介入</strong>により、
+                        ユーザーが「やらざるを得ない」状況を作り出します。
+                    </p>
+                </div>
+                
+                <h3>成功の鍵</h3>
+                <ul>
+                    <li>✅ 技術的制約を創造的に回避する実装力</li>
+                    <li>✅ 行動経済学に基づいた科学的アプローチ</li>
+                    <li>✅ 「うざいが効果的」のバランス感覚</li>
+                    <li>✅ データドリブンな継続的改善</li>
+                    <li>✅ ユーザーの逃げ道を計算した上での設計</li>
+                </ul>
+                
+                <div class="info">
+                    <strong>開発チームへ：</strong>
+                    本アプリは従来の「優しい」習慣アプリとは一線を画します。
+                    ユーザーに嫌われることを恐れず、しかし効果的に習慣形成を支援する、
+                    新しいカテゴリーのアプリケーションを目指しましょう。
+                </div>
+            </section>
+        </div>
+        
+        <footer>
+            <p>© 2024 習慣強制執行アプリ - 要件定義書 v1.0</p>
+            <p>最終更新: 2024年12月</p>
+        </footer>
+    </div>
+</body>
+</html>
